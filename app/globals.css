@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+
+  --color-background: oklch(0.99 0.005 180);
+  --color-foreground: oklch(0.15 0.02 240);
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.15 0.02 240);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.15 0.02 240);
+  --color-primary: oklch(0.55 0.15 175);
+  --color-primary-foreground: oklch(0.99 0.005 180);
+  --color-secondary: oklch(0.96 0.01 180);
+  --color-secondary-foreground: oklch(0.25 0.02 240);
+  --color-muted: oklch(0.96 0.01 180);
+  --color-muted-foreground: oklch(0.5 0.02 240);
+  --color-accent: oklch(0.85 0.12 85);
+  --color-accent-foreground: oklch(0.25 0.02 240);
+  --color-destructive: oklch(0.577 0.245 27.325);
+  --color-destructive-foreground: oklch(0.99 0 0);
+  --color-border: oklch(0.9 0.01 180);
+  --color-input: oklch(0.9 0.01 180);
+  --color-ring: oklch(0.55 0.15 175);
+  --color-chart-1: oklch(0.55 0.15 175);
+  --color-chart-2: oklch(0.65 0.12 145);
+  --color-chart-3: oklch(0.75 0.15 85);
+  --color-chart-4: oklch(0.6 0.18 280);
+  --color-chart-5: oklch(0.7 0.2 25);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --color-sidebar: oklch(0.98 0.005 180);
+  --color-sidebar-foreground: oklch(0.15 0.02 240);
+  --color-sidebar-primary: oklch(0.55 0.15 175);
+  --color-sidebar-primary-foreground: oklch(0.99 0.005 180);
+  --color-sidebar-accent: oklch(0.94 0.02 180);
+  --color-sidebar-accent-foreground: oklch(0.25 0.02 240);
+  --color-sidebar-border: oklch(0.9 0.01 180);
+  --color-sidebar-ring: oklch(0.55 0.15 175);
+
+  --color-cefr-a1: oklch(0.7 0.15 145);
+  --color-cefr-a2: oklch(0.65 0.18 175);
+  --color-cefr-b1: oklch(0.6 0.15 260);
+  --color-cefr-b2: oklch(0.55 0.18 280);
+  --color-cefr-c1: oklch(0.5 0.15 320);
+  --color-cefr-c2: oklch(0.45 0.12 25);
+}
+
+.dark {
+  --color-background: oklch(0.14 0.02 240);
+  --color-foreground: oklch(0.96 0.005 180);
+  --color-card: oklch(0.18 0.02 240);
+  --color-card-foreground: oklch(0.96 0.005 180);
+  --color-popover: oklch(0.18 0.02 240);
+  --color-popover-foreground: oklch(0.96 0.005 180);
+  --color-primary: oklch(0.65 0.15 175);
+  --color-primary-foreground: oklch(0.14 0.02 240);
+  --color-secondary: oklch(0.25 0.02 240);
+  --color-secondary-foreground: oklch(0.96 0.005 180);
+  --color-muted: oklch(0.25 0.02 240);
+  --color-muted-foreground: oklch(0.65 0.01 180);
+  --color-accent: oklch(0.75 0.12 85);
+  --color-accent-foreground: oklch(0.14 0.02 240);
+  --color-destructive: oklch(0.5 0.2 25);
+  --color-destructive-foreground: oklch(0.96 0 0);
+  --color-border: oklch(0.28 0.02 240);
+  --color-input: oklch(0.28 0.02 240);
+  --color-ring: oklch(0.65 0.15 175);
+  --color-chart-1: oklch(0.65 0.15 175);
+  --color-chart-2: oklch(0.7 0.12 145);
+  --color-chart-3: oklch(0.8 0.15 85);
+  --color-chart-4: oklch(0.7 0.18 280);
+  --color-chart-5: oklch(0.75 0.2 25);
+  --color-sidebar: oklch(0.18 0.02 240);
+  --color-sidebar-foreground: oklch(0.96 0.005 180);
+  --color-sidebar-primary: oklch(0.65 0.15 175);
+  --color-sidebar-primary-foreground: oklch(0.14 0.02 240);
+  --color-sidebar-accent: oklch(0.25 0.02 240);
+  --color-sidebar-accent-foreground: oklch(0.96 0.005 180);
+  --color-sidebar-border: oklch(0.28 0.02 240);
+  --color-sidebar-ring: oklch(0.65 0.15 175);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px oklch(0.55 0.15 175);
+  }
+  50% {
+    box-shadow: 0 0 20px oklch(0.55 0.15 175);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
